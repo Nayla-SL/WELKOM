@@ -327,8 +327,8 @@ a{color:inherit;text-decoration-thickness:2px;text-underline-offset:3px}
 {
   const secs=[...document.querySelectorAll('details.sec')];
   const wel=document.querySelector('.wel');
-  const fit=()=>{const w=wel.parentElement.clientWidth;const d=wel.querySelector('.doodle');d.style.display='none';wel.style.fontSize='100px';const n=wel.scrollWidth;d.style.display='';if(n)wel.style.fontSize=Math.min(250,Math.floor(100*w/n*.97))+'px';};
-  const fitRO=new ResizeObserver(fit);fitRO.observe(wel.parentElement);
+  const fit=()=>{const w=wel.parentElement.clientWidth;const d=wel.querySelector('.doodle');d.style.display='none';wel.style.fontSize='100px';const n=wel.scrollWidth;d.style.display='';if(n)wel.style.fontSize=Math.floor(100*w/n*.99)+'px';};
+const fitRO=new ResizeObserver(fit);fitRO.observe(wel.parentElement);
   if(document.fonts)document.fonts.ready.then(fit);fit();
   const openHash=()=>{const t=document.getElementById(location.hash.slice(1));if(t&&t.tagName==='DETAILS'){t.open=true;}};
   document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',()=>{const t=document.getElementById(a.getAttribute('href').slice(1));if(t&&t.tagName==='DETAILS')t.open=true;}));
