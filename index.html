@@ -9,6 +9,11 @@
 <link rel="stylesheet" href="https://use.typekit.net/kib5puc.css">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Gochi+Hand&display=swap" rel="stylesheet">
 <style>
+/* VOICE: amiga que te explica todo, con humor; zine de collage pegado a mano
+   IDEA: un fanzine de papel con recortes, cinta y marcador — como la referencia
+   PICTURE: hero cielo celeste + WELKOM! gigante + polaroids a reemplazar + garabatos
+   COLOUR/TYPE: celeste cielo, rosa chicle, verde lima, papel crema, negro — Lorimer No 2 / SF Pro / Plunct (Anton y Gochi Hand de respaldo)
+   LAYOUT: mobile-first, menú de chips fijo, bloques acordeón tipo recorte */
 :root{color-scheme:light;--title:"lorimer-no-2",Anton,Impact,sans-serif;--hand:"plunct","Gochi Hand",cursive;--body:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro",system-ui,"Helvetica Neue",Arial,sans-serif;--sky:#a8d0f0;--sky2:#d6eafa;--pink:#f5a9c8;--lime:#dcf36b;--paper:#f2ede3;--ink:#121212;--mut:#4a4a4a}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:70px;scroll-behavior:smooth}
@@ -43,6 +48,10 @@ a{color:inherit;text-decoration-thickness:2px;text-underline-offset:3px}
 .wel .doodle{stroke:var(--lime);stroke-width:7;width:1.3em;height:.75em;left:-.3em;top:.12em;mix-blend-mode:multiply}
 .tag{display:inline-block;background:var(--lime);font-size:24px;line-height:1.15;padding:4px 12px;transform:rotate(-3deg);margin:16px 0 0}
 .intro{max-width:34em;font-size:17px;margin:18px 0 0;position:relative;z-index:2}
+.ph{position:absolute;background:#fff;padding:10px 10px 34px;box-shadow:0 6px 16px rgba(0,0,0,.18)}
+.ph .in{width:100%;height:100%;display:grid;place-items:center;text-align:center;background:repeating-linear-gradient(45deg,#e6e1d6 0 10px,#ddd7ca 10px 20px);color:var(--mut);font-size:13px;font-weight:700;padding:10px}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph figcaption{position:absolute;left:12px;right:12px;bottom:6px;font-family:var(--hand);font-size:18px;line-height:1.1}
 </style>
 <header class="hero">
   <div class="hgrid">
@@ -50,10 +59,6 @@ a{color:inherit;text-decoration-thickness:2px;text-underline-offset:3px}
       <h1 class="big wel">Welkom<span>!<svg class="doodle" viewBox="0 0 200 90"><use href="#loop"/></svg></span></h1>
       <p class="hand tag">guía práctica para tu visita ❤️‍🩹</p>
       <p class="intro">¡Hola! Gracias por venir a visitarme y a conocer mi nuevo país. Armé esta guía para que moverte acá te sea lo más fácil (y barato) posible.</p>
-    </div>
-    <div class="pics">
-      <svg class="doodle" style="width:54px;height:54px;right:6%;top:0" viewBox="0 0 60 60"><use href="#flower"/></svg>
-      <svg class="doodle" style="width:40px;height:40px;left:0;bottom:6px" viewBox="0 0 60 60"><use href="#star"/></svg>
     </div>
   </div>
 </header>
@@ -150,7 +155,7 @@ a{color:inherit;text-decoration-thickness:2px;text-underline-offset:3px}
 
   <!-- TRANSPORTE -->
   <details class="sec" id="transporte" style="--c:var(--pink)">
-    <summary><div><span class="kick">prestá atención a esto</span><h2 class="big">Transporte</h2></div><span class="pm" aria-hidden="true">+</span></summary>
+    <summary><div><span class="kick">como la SUBE, pero…</span><h2 class="big">Transporte</h2></div><span class="pm" aria-hidden="true">+</span></summary>
     <svg class="doodle" viewBox="0 0 60 60" aria-hidden="true"><use href="#flower"/></svg>
     <div class="body">
       <p>Para el transporte público se puede pagar siempre con la tarjeta como si fuera una SUBE.</p>
@@ -310,7 +315,7 @@ a{color:inherit;text-decoration-thickness:2px;text-underline-offset:3px}
   const secs=[...document.querySelectorAll('details.sec')];
   const wel=document.querySelector('.wel');
   const fit=()=>{const w=wel.parentElement.clientWidth;const d=wel.querySelector('.doodle');d.style.display='none';wel.style.fontSize='100px';const n=wel.scrollWidth;d.style.display='';if(n)wel.style.fontSize=Math.floor(100*w/n*.99)+'px';};
-const fitRO=new ResizeObserver(fit);fitRO.observe(wel.parentElement);
+  const fitRO=new ResizeObserver(fit);fitRO.observe(wel.parentElement);
   if(document.fonts)document.fonts.ready.then(fit);fit();
   const openHash=()=>{const t=document.getElementById(location.hash.slice(1));if(t&&t.tagName==='DETAILS'){t.open=true;}};
   document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',()=>{const t=document.getElementById(a.getAttribute('href').slice(1));if(t&&t.tagName==='DETAILS')t.open=true;}));
