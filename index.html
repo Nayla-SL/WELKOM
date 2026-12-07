@@ -14,7 +14,7 @@
    PICTURE: hero cielo celeste + WELKOM! gigante + polaroids a reemplazar + garabatos
    COLOUR/TYPE: celeste cielo, rosa chicle, verde lima, papel crema, negro — Lorimer No 2 / SF Pro / Plunct (Anton y Gochi Hand de respaldo)
    LAYOUT: mobile-first, menú de chips fijo, bloques acordeón tipo recorte */
-:root{color-scheme:light;--title:"lorimer-no-2",Anton,Impact,sans-serif;--hand:"plunct","Gochi Hand",cursive;--body:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro",system-ui,"Helvetica Neue",Arial,sans-serif;--sky:#a8d0f0;--sky2:#d6eafa;--pink:#f5a9c8;--lime:#dcf36b;--paper:#f2ede3;--ink:#121212;--mut:#4a4a4a}
+:root{color-scheme:light;--gut:max(16px,5vw,calc((100vw - 1240px) / 2));--title:"lorimer-no-2",Anton,Impact,sans-serif;--hand:"plunct","Gochi Hand",cursive;--body:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro",system-ui,"Helvetica Neue",Arial,sans-serif;--sky:#a8d0f0;--sky2:#d6eafa;--pink:#f5a9c8;--lime:#dcf36b;--paper:#f2ede3;--ink:#121212;--mut:#4a4a4a}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:70px;scroll-behavior:smooth}
 body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 var(--body);overflow-x:clip}
@@ -41,8 +41,8 @@ a{color:inherit;text-decoration-thickness:2px;text-underline-offset:3px}
 
 <!-- HERO -->
 <style>
-.hero{position:relative;background:radial-gradient(ellipse 60% 22% at 20% 18%,#fff 0,transparent 70%),radial-gradient(ellipse 45% 16% at 80% 40%,#fff 0,transparent 70%),radial-gradient(ellipse 70% 20% at 40% 80%,rgba(255,255,255,.8) 0,transparent 70%),linear-gradient(180deg,var(--sky),var(--sky2));padding:22px max(5vw,16px) 56px;clip-path:polygon(0 0,100% 0,100% 97%,92% 99%,84% 96.5%,73% 99.5%,61% 97%,50% 99%,38% 96.8%,27% 99.3%,15% 97%,6% 99%,0 97.5%);overflow:hidden}
-.hgrid{display:grid;gap:22px;max-width:1240px;margin:0 auto;position:relative;padding-top:20px}
+.hero{position:relative;background:radial-gradient(ellipse 60% 22% at 20% 18%,#fff 0,transparent 70%),radial-gradient(ellipse 45% 16% at 80% 40%,#fff 0,transparent 70%),radial-gradient(ellipse 70% 20% at 40% 80%,rgba(255,255,255,.8) 0,transparent 70%),linear-gradient(180deg,var(--sky),var(--sky2));padding:22px var(--gut) 56px;clip-path:polygon(0 0,100% 0,100% 97%,92% 99%,84% 96.5%,73% 99.5%,61% 97%,50% 99%,38% 96.8%,27% 99.3%,15% 97%,6% 99%,0 97.5%);overflow:hidden}
+.hgrid{display:grid;gap:22px;position:relative;padding-top:20px}
 .wel{font-size:clamp(56px,19vw,250px);position:relative;z-index:2;white-space:nowrap}
 .wel span{position:relative;display:inline-block}
 .wel .doodle{stroke:var(--lime);stroke-width:7;width:1.3em;height:.75em;left:-.3em;top:.12em;mix-blend-mode:multiply}
@@ -65,7 +65,7 @@ a{color:inherit;text-decoration-thickness:2px;text-underline-offset:3px}
 
 <!-- MENÚ DE CHIPS -->
 <style>
-.nav{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:2px solid var(--ink);display:flex;gap:8px;overflow-x:auto;padding:10px max(5vw,16px) 13px;scrollbar-width:none}
+.nav{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:2px solid var(--ink);display:flex;gap:8px;overflow-x:auto;padding:10px var(--gut) 13px;scrollbar-width:none}
 .nav::-webkit-scrollbar{display:none}
 .nav a{flex:none;text-decoration:none;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.02em;border:1.5px solid var(--ink);padding:9px 14px;min-height:40px;display:flex;align-items:center;background:#fff;box-shadow:0 3px 0 var(--ink)}
 .nav a:nth-child(3n+1){background:var(--sky)}.nav a:nth-child(3n+2){background:var(--pink)}.nav a:nth-child(3n){background:var(--lime)}
@@ -77,7 +77,7 @@ a{color:inherit;text-decoration-thickness:2px;text-underline-offset:3px}
 
 <!-- ESENCIALES -->
 <style>
-.ess{padding:40px max(5vw,16px) 28px;max-width:1240px;margin:0 auto;position:relative}
+.ess{padding:40px var(--gut) 28px;position:relative}
 .ess h2{font-size:clamp(46px,13vw,96px)}
 .ess h2 .hand{display:block;font-size:30px;text-transform:none;line-height:1;margin-bottom:4px;transform:rotate(-2deg)}
 .cards{display:grid;gap:14px;margin-top:22px;grid-template-columns:minmax(0,1fr)}
@@ -103,7 +103,7 @@ a{color:inherit;text-decoration-thickness:2px;text-underline-offset:3px}
 
 <!-- SECCIONES ACORDEÓN -->
 <style>
-.guide{max-width:1240px;margin:0 auto;padding:8px max(5vw,16px) 48px;display:grid;gap:18px}
+.guide{padding:8px var(--gut) 48px;display:grid;gap:18px}
 .sec{position:relative;border:2px solid var(--ink);background:var(--c,#fff);box-shadow:0 4px 0 var(--ink)}
 .sec>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) 44px;align-items:center;gap:12px;padding:18px 16px 16px;min-height:44px}
 .sec>summary::-webkit-details-marker{display:none}
@@ -294,13 +294,13 @@ a{color:inherit;text-decoration-thickness:2px;text-underline-offset:3px}
 
 <!-- FOOTER -->
 <style>
-.foot{background:var(--sky);border-top:2px solid var(--ink);padding:36px max(5vw,16px) 40px;position:relative;overflow:hidden}
-.foot .wrap{max-width:1240px;margin:0 auto;display:grid;gap:22px}
+.foot{background:var(--sky);border-top:2px solid var(--ink);padding:36px var(--gut) 40px;position:relative;overflow:hidden}
+.foot .wrap{display:grid;gap:22px}
 @media(min-width:760px){.foot .wrap{grid-template-columns:1fr auto;align-items:end}}
 .foot h2{font-size:clamp(52px,15vw,110px)}
 .note2{background:#fbf8f0;padding:18px 20px;width:min(280px,100%);transform:rotate(-4deg);position:relative;box-shadow:0 6px 14px rgba(0,0,0,.18);font-family:var(--hand);font-size:24px;line-height:1.15}
 .note2 .tape{top:-12px;left:35%;transform:rotate(5deg)}
-.foot .doodle{width:120px;height:40px;left:max(5vw,16px);bottom:10px;opacity:.6}
+.foot .doodle{width:120px;height:40px;left:var(--gut);bottom:10px;opacity:.6}
 </style>
 <footer class="foot">
   <div class="wrap">
@@ -314,9 +314,9 @@ a{color:inherit;text-decoration-thickness:2px;text-underline-offset:3px}
 {
   const secs=[...document.querySelectorAll('details.sec')];
   const wel=document.querySelector('.wel');
-  const fit=()=>{const w=wel.parentElement.clientWidth;const d=wel.querySelector('.doodle');d.style.display='none';wel.style.fontSize='100px';const n=wel.scrollWidth;d.style.display='';if(n)wel.style.fontSize=Math.floor(100*w/n*.99)+'px';};
+  const fit=()=>{const w=wel.parentElement.clientWidth;const d=wel.querySelector('.doodle');d.style.display='none';wel.style.fontSize='100px';wel.style.display='inline-block';const n=wel.getBoundingClientRect().width;wel.style.display='';d.style.display='';if(n)wel.style.fontSize=Math.floor(100*w/n*.99)+'px';};
   const fitRO=new ResizeObserver(fit);fitRO.observe(wel.parentElement);
-  if(document.fonts)document.fonts.ready.then(fit);fit();
+  if(document.fonts){document.fonts.ready.then(fit);document.fonts.addEventListener('loadingdone',fit);}window.addEventListener('load',fit);fit();
   const openHash=()=>{const t=document.getElementById(location.hash.slice(1));if(t&&t.tagName==='DETAILS'){t.open=true;}};
   document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',()=>{const t=document.getElementById(a.getAttribute('href').slice(1));if(t&&t.tagName==='DETAILS')t.open=true;}));
   window.addEventListener('hashchange',openHash);openHash();
