@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WELKOM! Guía para visitas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://use.typekit.net/kib5puc.css">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Gochi+Hand&display=swap" rel="stylesheet">
+<style>
+/* VOICE: amiga que te explica todo, con humor; zine de collage pegado a mano
+   IDEA: un fanzine de papel con recortes, cinta y marcador — como la referencia
+   PICTURE: hero cielo celeste + WELKOM! gigante + polaroids a reemplazar + garabatos
+   COLOUR/TYPE: celeste cielo, rosa chicle, verde lima, papel crema, negro — Lorimer No 2 / SF Pro / Plunct (Anton y Gochi Hand de respaldo)
+   LAYOUT: mobile-first, menú de chips fijo, bloques acordeón tipo recorte */
+:root{color-scheme:light;--title:"lorimer-no-2",Anton,Impact,sans-serif;--hand:"plunct","Gochi Hand",cursive;--body:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro",system-ui,"Helvetica Neue",Arial,sans-serif;--sky:#a8d0f0;--sky2:#d6eafa;--pink:#f5a9c8;--lime:#dcf36b;--paper:#f2ede3;--ink:#121212;--mut:#4a4a4a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px;scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 var(--body);overflow-x:clip}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.28;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .35 0 0 0 0 .3 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.hand{font-family:var(--hand);font-weight:400}
+.big,.card h3,.body h3,.item b{font-weight:700!important;font-synthesis:none}
+.big{font-family:var(--title);text-transform:uppercase;line-height:.88;letter-spacing:-.01em;margin:0}
+a{color:inherit;text-decoration-thickness:2px;text-underline-offset:3px}
+.tape{position:absolute;width:86px;height:24px;background:rgba(238,233,218,.82);box-shadow:0 1px 2px rgba(0,0,0,.15);z-index:3}
+.doodle{position:absolute;fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<!-- Garabatos reutilizables -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="flower" viewBox="0 0 60 60"><path d="M30 24c-6-14 10-18 8-4 12-8 18 6 4 8 12 6 2 20-8 10 0 14-16 12-10-2-14 4-16-12-2-12-10-10 4-18 8 0Z"/><circle cx="30" cy="30" r="4"/></symbol>
+  <symbol id="star" viewBox="0 0 60 60"><path d="M30 6l6 18 18 2-14 11 5 18-15-10-15 10 5-18L6 26l18-2Z"/></symbol>
+  <symbol id="arrow" viewBox="0 0 120 50"><path d="M4 30c30-18 62-20 104-6M92 10l18 14-20 12"/></symbol>
+  <symbol id="loop" viewBox="0 0 200 90"><path d="M20 50C10 20 90 4 160 14s40 60-50 66S8 66 30 34s110-26 150-6"/></symbol>
+  <symbol id="squig" viewBox="0 0 120 40"><path d="M4 20c10-16 18 16 28 0s18 16 28 0 18 16 28 0 18 16 28 0"/></symbol>
+</svg>
+
+<!-- HERO -->
+<style>
+.hero{position:relative;background:radial-gradient(ellipse 60% 22% at 20% 18%,#fff 0,transparent 70%),radial-gradient(ellipse 45% 16% at 80% 40%,#fff 0,transparent 70%),radial-gradient(ellipse 70% 20% at 40% 80%,rgba(255,255,255,.8) 0,transparent 70%),linear-gradient(180deg,var(--sky),var(--sky2));padding:22px max(5vw,16px) 56px;clip-path:polygon(0 0,100% 0,100% 97%,92% 99%,84% 96.5%,73% 99.5%,61% 97%,50% 99%,38% 96.8%,27% 99.3%,15% 97%,6% 99%,0 97.5%);overflow:hidden}
+.hgrid{display:grid;gap:22px;max-width:1240px;margin:0 auto;position:relative;padding-top:20px}
+.wel{font-size:clamp(56px,19vw,250px);position:relative;z-index:2;white-space:nowrap}
+.wel span{position:relative;display:inline-block}
+.wel .doodle{stroke:var(--lime);stroke-width:7;width:1.3em;height:.75em;left:-.3em;top:.12em;mix-blend-mode:multiply}
+.tag{display:inline-block;background:var(--lime);font-size:24px;line-height:1.15;padding:4px 12px;transform:rotate(-3deg);margin:16px 0 0}
+.intro{max-width:34em;font-size:17px;margin:18px 0 0;position:relative;z-index:2}
+.pics{position:relative;height:360px}
+.ph{position:absolute;background:#fff;padding:10px 10px 34px;box-shadow:0 6px 16px rgba(0,0,0,.18)}
+.ph .in{width:100%;height:100%;display:grid;place-items:center;text-align:center;background:repeating-linear-gradient(45deg,#e6e1d6 0 10px,#ddd7ca 10px 20px);color:var(--mut);font-size:13px;font-weight:700;padding:10px}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph figcaption{position:absolute;left:12px;right:12px;bottom:6px;font-family:var(--hand);font-size:18px;line-height:1.1}
+.p1{width:min(62%,280px);height:320px;left:2%;top:10px;transform:rotate(-5deg)}
+.p2{width:min(48%,220px);height:250px;right:2%;top:90px;transform:rotate(6deg)}
+.p1 .tape{top:-12px;left:30%;transform:rotate(-6deg)}
+.p2 .tape{top:-10px;right:20%;transform:rotate(10deg)}
+@media(min-width:900px){.hgrid{grid-template-columns:1.25fr 1fr;align-items:end}.pics{height:520px}.p1{height:420px}.p2{height:330px;top:160px}}
+</style>
+<header class="hero">
+  <div class="hgrid">
+    <div>
+      <h1 class="big wel">Welkom<span>!<svg class="doodle" viewBox="0 0 200 90"><use href="#loop"/></svg></span></h1>
+      <p class="hand tag">guía práctica para tu visita ❤️‍🩹</p>
+      <p class="intro">¡Hola! Gracias por venir a visitarme y conocer mi nuevo país. Armé esta guía práctica para dejar algunos consejos para tu visita acá y hacerla lo más placentera posible.</p>
+    </div>
+    <div class="pics">
+      <!-- Para poner tu foto: reemplazá <div class="in">…</div> por <img src="tu-foto.jpg" alt="…"> -->
+      <figure class="ph p1"><span class="tape"></span><img src="img/canal.jpg" alt="Atardecer en un canal de Amsterdam" style="object-position:30% 45%"><figcaption>¡acá te espero!</figcaption></figure>
+      <figure class="ph p2"><span class="tape"></span><img src="img/bici.jpg" alt="En bici por una bici-senda roja con flores en el canasto" style="object-position:40% 72%"><figcaption>mi nuevo país</figcaption></figure>
+      <svg class="doodle" style="width:54px;height:54px;right:6%;top:0" viewBox="0 0 60 60"><use href="#flower"/></svg>
+      <svg class="doodle" style="width:40px;height:40px;left:0;bottom:6px" viewBox="0 0 60 60"><use href="#star"/></svg>
+    </div>
+  </div>
+</header>
+
+<!-- MENÚ DE CHIPS -->
+<style>
+.nav{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:2px solid var(--ink);display:flex;gap:8px;overflow-x:auto;padding:10px max(5vw,16px) 13px;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a{flex:none;text-decoration:none;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.02em;border:1.5px solid var(--ink);padding:9px 14px;min-height:40px;display:flex;align-items:center;background:#fff;box-shadow:0 3px 0 var(--ink)}
+.nav a:nth-child(3n+1){background:var(--sky)}.nav a:nth-child(3n+2){background:var(--pink)}.nav a:nth-child(3n){background:var(--lime)}
+.nav a:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+</style>
+<nav class="nav" aria-label="Secciones">
+  <a href="#llegada">Llegada</a><a href="#transporte">Transporte</a><a href="#amsterdam">Amsterdam</a><a href="#bicis">Bicis</a><a href="#super">Súper</a><a href="#turismo">Turismo</a>
+</nav>
+
+<!-- ESENCIALES -->
+<style>
+.ess{padding:40px max(5vw,16px) 28px;max-width:1240px;margin:0 auto;position:relative}
+.ess h2{font-size:clamp(46px,13vw,96px)}
+.ess h2 .hand{display:block;font-size:30px;text-transform:none;line-height:1;margin-bottom:4px;transform:rotate(-2deg)}
+.cards{display:grid;gap:14px;margin-top:22px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:620px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1000px){.cards{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.card{position:relative;background:#fff;padding:18px 16px 16px;box-shadow:0 3px 0 var(--ink);border:2px solid var(--ink)}
+.card:nth-child(odd){transform:rotate(-1deg)}.card:nth-child(even){transform:rotate(1deg)}
+.card h3{font-family:var(--title);font-weight:400;font-size:24px;line-height:1;text-transform:uppercase;margin:0 0 8px}
+.card p{margin:0;font-size:15px}
+.card .hl{background:linear-gradient(transparent 55%,var(--lime) 55%)}
+.ess .note{font-size:13px;color:var(--mut);margin:16px 0 0}
+</style>
+<section class="ess">
+  <h2 class="big"><span class="hand">lo que no te podés olvidar</span>Ojo con esto</h2>
+  <div class="cards">
+    <div class="card"><h3>Check-in y check-out</h3><p>En tren, tram y bondi pasás la tarjeta al subir <span class="hl">y al bajar</span>. Si no, te cobran el trayecto entero.</p></div>
+    <div class="card" style="background:var(--sky2)"><h3>Asientos azules</h3><p>Los rojos son primera clase. Sentate en los azules (o donde diga <b>2</b>) o te cobran multa.</p></div>
+    <div class="card" style="background:#fde3ee"><h3>Bici-sendas rojas</h3><p>No camines por ahí. Si ya estás cruzando, <span class="hl">no frenes</span>.</p></div>
+    <div class="card" style="background:#f2fbcf"><h3>Guardá el ticket</h3><p>Para salir del súper tenés que escanear el código de barras del ticket.</p></div>
+  </div>
+  <p class="note">Resumen rápido. Todo el detalle está en cada sección de abajo.</p>
+</section>
+
+<!-- SECCIONES ACORDEÓN -->
+<style>
+.guide{max-width:1240px;margin:0 auto;padding:8px max(5vw,16px) 48px;display:grid;gap:18px}
+.sec{position:relative;border:2px solid var(--ink);background:var(--c,#fff);box-shadow:0 4px 0 var(--ink)}
+.sec>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) 44px;align-items:center;gap:12px;padding:18px 16px 16px;min-height:44px}
+.sec>summary::-webkit-details-marker{display:none}
+.sec>summary:focus-visible{outline:3px solid var(--ink);outline-offset:-6px}
+.sec h2{font-size:clamp(40px,11vw,76px)}
+.sec .kick{display:block;font-family:var(--hand);font-size:22px;line-height:1.1;margin-bottom:2px}
+.pm{width:44px;height:44px;border:2px solid var(--ink);border-radius:50%;display:grid;place-items:center;background:#fff;font:700 24px/1 var(--body);transition:transform .25s}
+.sec[open] .pm{transform:rotate(45deg)}
+.body{background:var(--paper);border-top:2px solid var(--ink);padding:22px 16px 26px;display:grid;gap:14px}
+.body p{margin:0;max-width:40em}
+.body h3{font-family:var(--title);font-weight:400;text-transform:uppercase;font-size:28px;line-height:1;margin:10px 0 0}
+.warn{background:var(--lime);padding:12px 14px;border:2px solid var(--ink);transform:rotate(-.6deg);max-width:40em}
+.warn b:first-child{font-family:var(--title);font-weight:400;font-size:20px;margin-right:4px}
+.split{display:grid;gap:16px;align-items:center}
+.split .ph{position:relative;width:100%;max-width:340px;height:240px;transform:rotate(-2deg)}
+.split .ph .tape{top:-10px;left:40%;transform:rotate(-4deg)}
+@media(min-width:760px){.split{grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:28px}}
+.tips{list-style:none;margin:0;padding:0;display:grid;gap:12px;max-width:42em}
+.tips li{padding-left:30px;position:relative}
+.tips li::before{content:"";position:absolute;left:0;top:4px;width:18px;height:18px;border:2px solid var(--ink);border-radius:50%;background:var(--c2,var(--pink))}
+.tips b{font-weight:700}
+.sec .doodle{right:70px;top:10px;width:46px;height:46px;opacity:.9}
+@media(max-width:420px){.sec .doodle{display:none}}
+</style>
+<main class="guide">
+
+  <!-- TU LLEGADA -->
+  <details class="sec" id="llegada" style="--c:var(--sky)">
+    <summary><div><span class="kick">aterrizaste y ahora qué</span><h2 class="big">Tu llegada</h2></div><span class="pm" aria-hidden="true">+</span></summary>
+    <svg class="doodle" viewBox="0 0 60 60" aria-hidden="true"><use href="#star"/></svg>
+    <div class="body">
+      <p>Seguramente llegues a <b>Schiphol</b>, el aeropuerto de Amsterdam. Una vez que llegues y salgas del reclamo de valijas, sin salir del edificio vas a encontrarte con los trenes.</p>
+      <p>Los trenes funcionan muy bien, y son la forma más barata de moverte dentro de Países Bajos.</p>
+      <div class="warn"><b>PERO:</b> si te vas a tomar un taxi, te conviene tomártelo desde el aeropuerto directo. Si te querés “acercar” al centro porque creés que lo hace más fácil terminás pifiando: los autos no pueden ir por todas partes en el centro y posiblemente termine pegando más vueltas que si ibas directo del aeropuerto.</div>
+      <p>De todas formas mi recomendación es manejarse siempre con transporte público.</p>
+      <h3>El check-in en el aeropuerto</h3>
+      <div class="split">
+        <!-- Reemplazá por tu foto de los molinetes amarillos -->
+        <figure class="ph"><span class="tape"></span><img src="img/molinetes.jpg" alt="Molinetes amarillos de check-in en Schiphol" loading="lazy"><figcaption>son éstas ↓</figcaption></figure>
+        <div style="display:grid;gap:12px">
+          <p>Tenés que hacer check-in y check-out en los transportes. Para hacer el check-in en el tren del aeropuerto las máquinas no son muy vistosas.</p>
+          <p>Son éstas, están <b>ANTES</b> de bajar al andén. Hay muchísimas, da igual en cuál la hagas. Pero acordate de hacerlo antes de bajar al andén para que al salir no te cobren el trayecto entero.</p>
+        </div>
+      </div>
+      <p>Listo, ahí podés ver en las pantallas cuál es el andén que te lleva a <b>Amsterdam Centraal</b> o a <b>Groningen</b>.</p>
+      <p class="hand" style="font-size:22px;line-height:1.2">Desde el aeropuerto hay un tren directo para Groningen, pero pasa una vez por hora.</p>
+    </div>
+  </details>
+
+  <!-- TRANSPORTE -->
+  <details class="sec" id="transporte" style="--c:var(--pink)">
+    <summary><div><span class="kick">como la SUBE, pero…</span><h2 class="big">Transporte</h2></div><span class="pm" aria-hidden="true">+</span></summary>
+    <svg class="doodle" viewBox="0 0 60 60" aria-hidden="true"><use href="#flower"/></svg>
+    <div class="body">
+      <p>Para el transporte público se puede pagar siempre con la tarjeta como si fuera una SUBE.</p>
+      <div class="warn"><b>PERO:</b> tenés que hacer el check-out también. O sea, antes de bajarte del bondi/tram/tren siempre tenés que volver a pasar la tarjeta, si no te va a cobrar todo el trayecto.</div>
+      <ul class="tips" style="--c2:var(--sky)">
+        <li>Si vas a andar en tren recomiendo bajarte la <a href="https://www.ns.nl" target="_blank" rel="noopener">app de trenes NS</a>. Desde ahí también podés comprar un ticket digital, y te muestra a qué hora, en qué andén y, si tenés que hacer combinaciones, te explica todo el recorrido.</li>
+        <li>Lo que no te recomiendo (a menos que lo quieras de recuerdo) es comprar en las máquinas que te imprimen el ticket: te cobran <b>1,50 €</b> extra por la impresión.</li>
+        <li>En el tren pueden pasar los controladores de ticket (en general en el que va a Amsterdam Centraal no pasan). Si pagaste con la tarjeta le acercás la tarjeta al lector, y si no te escanean el QR de tu ticket.</li>
+      </ul>
+      <h3>Apartado tren</h3>
+      <ul class="tips" style="--c2:var(--lime)">
+        <li>Tenés que sentarte en la parte de <b>asientos azules</b> (o chequear que diga 2). Los asientos rojos son primera clase, y si no compraste ticket de primera te cobran multa. Lo aclaro porque realmente no se nota una diferencia, excepto por el color de los asientos.</li>
+        <li><b>OJO:</b> hay vagones de silencio 🤫. Si vas con alguien, asegurate de no sentarte en esos si van a hablar. Lo dicen del lado de afuera en las ventanas, o tienen un iconito.</li>
+      </ul>
+      <!-- Reemplazá por tu foto de la ventana del tren con el cartel "silence" -->
+      <figure class="ph" style="position:relative;width:100%;max-width:420px;height:220px;transform:rotate(1.5deg)"><span class="tape" style="top:-10px;left:12%;transform:rotate(-8deg)"></span><img src="img/silencio.jpg" alt="Ventana de un vagón de silencio, con el cartel silence y el número 2" loading="lazy"><figcaption>shhh 🤫</figcaption></figure>
+    </div>
+  </details>
+
+  <!-- AMSTERDAM -->
+  <style>
+  .vs{display:grid;gap:16px}
+  @media(min-width:760px){.vs{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}}
+  .col{border:2px solid var(--ink);padding:16px;position:relative}
+  .col h3{margin:0 0 12px;font-size:30px}
+  .col.yes{background:#f2fbcf}.col.no{background:#fde3ee}
+  .col .hand{font-size:22px;display:block;margin-top:-6px;margin-bottom:10px}
+  .item{padding:12px 0;border-top:1.5px dashed rgba(0,0,0,.35)}
+  .item b{display:block;font-family:var(--title);font-weight:400;text-transform:uppercase;font-size:20px;letter-spacing:.01em;margin-bottom:2px}
+  </style>
+  <details class="sec" id="amsterdam" style="--c:var(--lime)">
+    <summary><div><span class="kick">mis recomendaciones</span><h2 class="big">Amsterdam</h2></div><span class="pm" aria-hidden="true">+</span></summary>
+    <svg class="doodle" viewBox="0 0 60 60" aria-hidden="true"><use href="#star"/></svg>
+    <div class="body">
+      <p>Como toda ciudad turística está llena de lugares famosos de TikTok, que a veces no valen tanto la pena y tenés que comerte una fila de una hora para probar unas papas que hacen en cualquier lugar.</p>
+      <div class="vs">
+        <div class="col yes">
+          <h3 class="big">♥ Vale la pena</h3>
+          <div class="item"><b>Sluyswacht Bar</b>Las personas que manejaban los puentes tenían casas al lado donde vivían. Eso ya no se usa, así que las reconvirtieron en otras cosas: esta es un bar. Vale la pena tomarse una copa de vino al lado del canal.</div>
+          <div class="item"><b>Canal tours</b>Hay muchísimos y muy variados. Podés revisar qué es lo que más te copa: hay algunos que ofrecen servicios de comida, hay con guía en vivo y también con grabación para escuchar. (Más info en <a href="#turismo">Turismo</a>.)</div>
+          <div class="item"><b>Begijnhof</b>Es un barrio que tiene +700 años donde viven solo mujeres. Podés ir, es gratis, está ahí en el centro (cerca del mercado de flores).</div>
+          <p class="hand" style="font-size:21px;line-height:1.25;margin-top:8px">El centro histórico de Amsterdam es muy chiquito: si te quedás un par de días vas a poder darle vueltas mil veces. En el mapa da la sensación de que es más grande de lo que es.</p>
+        </div>
+        <div class="col no">
+          <h3 class="big">✕ No vale la pena</h3><span class="hand">(según yo)</span>
+          <div class="item"><b>Mercado de flores</b>Vas a pasar mil veces, no te estreses en ponerlo en el recorrido turístico. No es tan lindo fuera de la época de tulipanes (abril): en general solo venden los bulbos. Está bueno si te vas a llevar para plantar o de regalito. Si eso no te interesa, completamente skippeable.</div>
+          <div class="item"><b>Filas de TikTok</b>Hay lugares (por ejemplo Fabel Friet) que venden papas y hay mil personas esperando. A mi entender no vale la pena: los holandeses son famosos por sus snacks fritos (y papas), vas a comer buenas papas en literalmente cualquier lugar. No perdería tiempo haciendo fila. Reco de uno que tiene papas cargadas y buenas, sin mil horas de fila: <b style="display:inline;font:inherit;text-decoration:none">Freddy Friday</b> (pero lit es solo porque fui, cualquiera está bien).</div>
+          <div class="item"><b>Pase de varios días</b>A menos que realmente no quieras caminar y pienses tomarte mucho transporte, o que te hayas quedado muy lejos del centro: el pase diario te sale 10 €, pero cada tram por ahí te sale 2 €. Es para todo lo que no sea trenes (bus, tram, subte), pero si vas y volvés solo una vez en el día, terminaste pagando más al pe.</div>
+          <div class="item"><b>Stroopwafel en local turístico</b>Si vas a comer, recomiendo hacerlo en algún mercado, recién hecho. Si querés llevar de regalo, en los supermercados venden paquetitos de 10 por 0,35 €. Los locales te aplican el <b style="display:inline;font:inherit;font-weight:700;text-decoration:none">tourist tax</b> (verte la cara).</div>
+        </div>
+      </div>
+    </div>
+  </details>
+
+  <!-- BICICLETAS -->
+  <style>
+  #bicis{--c:var(--ink);color:#fff}
+  #bicis .pm{color:var(--ink)}
+  #bicis .doodle{stroke:var(--lime)}
+  #bicis .body{background:#e9473b;color:#fff;border-color:var(--ink)}
+  #bicis .body .warn{color:var(--ink)}
+  </style>
+  <details class="sec" id="bicis">
+    <summary><div><span class="kick" style="color:var(--lime)">apartado extra, en serio</span><h2 class="big">Bicicletas 🚲</h2></div><span class="pm" aria-hidden="true">+</span></summary>
+    <svg class="doodle" viewBox="0 0 120 50" aria-hidden="true" style="width:80px;height:34px;top:22px"><use href="#arrow"/></svg>
+    <div class="body">
+      <p>Siento que necesito hacer un apartado extra para este. Tené mucho cuidado con las bicicletas: en general te pasan cerca y rápido. Mirá bien para ambos lados antes de cruzar cualquier calle.</p>
+      <p>Las bici-sendas son <b>rojas</b> (como este fondo). No camines por ahí, te van a putear mucho.</p>
+      <div class="warn"><b>NO FRENES.</b> Si ya estás cruzando y te miraste a los ojos con la persona en la bici, seguí al mismo ritmo que venías. Por más que te putee, ya calculó a la velocidad que vas, y tenés más chances de que no te choque si seguís caminando que si te frenás en seco.</div>
+      <p>Los autos respetan los pasos peatonales y van a frenar para vos, así que si llegaste a un cruce, cruzá tranqui (a menos que el semáforo esté en verde para los autos, obviamente).</p>
+    </div>
+  </details>
+
+  <!-- SUPERMERCADO -->
+  <details class="sec" id="super" style="--c:var(--sky)">
+    <summary><div><span class="kick">para ahorrar un poco</span><h2 class="big">Supermercado</h2></div><span class="pm" aria-hidden="true">+</span></summary>
+    <svg class="doodle" viewBox="0 0 60 60" aria-hidden="true"><use href="#flower"/></svg>
+    <div class="body">
+      <p class="hand" style="font-size:22px;line-height:1.2;color:#c2185b">Quizás venís de vacaciones full en modo gasto en todo, y comés afuera todas las veces. Si es así, salteate esta sección.</p>
+      <p>Si querés ahorrar en algunas cosas (recomiendo, porque Amsterdam puede ser cara) los supermercados son súper buena opción. Tienen muchas cosas frescas (ensaladas, panadería, etc.) y ricas, y mucho más baratas que comprarlas en un restaurante.</p>
+      <ul class="tips">
+        <li><b>Albert Heijn:</b> si algo dice “BONUS” tenés que tener la tarjetita de socio para que se te aplique el descuento. Pero le podés pedir a alguno de los chicos que trabaja ahí si te la prestan para pasarla, tipo Día%.</li>
+        <li><b>Para salir</b> tenés que escanear el código de barras que viene en el ticket, así que agarralo después de pagar. Si no, vas a tener que pedirle a alguien que trabaja ahí que te abra la puerta, o salir atrás de alguien que haya abierto.</li>
+        <li><b>Self-checkout:</b> a menos que aclare <b>CONTANT</b>, se paga solo con tarjeta (eso por ahí no lo aclaran). Si algún local o caja dice <b>ALLEEN PINNEN</b> quiere decir que es solo con tarjeta.</li>
+        <li><b>Botellas y latas:</b> te las cobran (0,15 o 0,20 €), pero si no la tirás la podés volver a llevar al súper y te devuelven la plata, como en las máquinas de reciclaje que teníamos en los 2000 en los súper de Argentina.</li>
+        <li>Si te da paja cargar la botella vacía por esos centavos, o no la vas a devolver, dejala arriba de un tacho: las personas en situación de calle las juntan para recolectar esos centavos.</li>
+      </ul>
+    </div>
+  </details>
+
+  <!-- COSAS TURÍSTICAS -->
+  <style>
+  .subs{display:grid;gap:14px}
+  @media(min-width:760px){.subs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  .sub{background:#fff;border:2px solid var(--ink);padding:16px;display:grid;gap:10px;align-content:start}
+  .sub h3{margin:0;font-size:26px}
+  .sub .lbl{font-family:var(--hand);font-size:19px;line-height:1.1;margin-top:-6px}
+  .sub:nth-child(4n+1){box-shadow:6px 6px 0 var(--sky)}.sub:nth-child(4n+2){box-shadow:6px 6px 0 var(--lime)}.sub:nth-child(4n+3){box-shadow:6px 6px 0 var(--pink)}.sub:nth-child(4n){box-shadow:6px 6px 0 var(--sky)}
+  </style>
+  <details class="sec" id="turismo" style="--c:var(--pink)">
+    <summary><div><span class="kick">comentarios de directora</span><h2 class="big">Cosas turísticas</h2></div><span class="pm" aria-hidden="true">+</span></summary>
+    <svg class="doodle" viewBox="0 0 60 60" aria-hidden="true"><use href="#star"/></svg>
+    <div class="body">
+      <div class="subs">
+        <div class="sub">
+          <h3 class="big">🖼 Museos</h3>
+          <p>Si tu plan es ir a muchos museos, fijate si te conviene comprar una <a href="https://www.museum.nl" target="_blank" rel="noopener">Museumkaart</a>: sale 75 € para adultos, te dura un año, y podés ir a casi cualquier museo de Países Bajos. Chequearía los precios de los museos a los que querés ir, si son varios, a ver si no te conviene más esa opción.</p>
+          <p>El más conocido es el <b>Rijksmuseum</b>: un museo de arte e historia donde vas a poder ver a muchísimos pintores holandeses. Atrás del Rijks tenés el museo de <b>Van Gogh</b>.</p>
+        </div>
+        <div class="sub">
+          <h3 class="big">🚣 Canal tour</h3>
+          <p>Mi recomendación: si hablás inglés, hacé alguno de los hablados. La mayoría salen desde la estación Centraal, y es mucho más divertido por los datos que te van contando y la dinámica.</p>
+          <p>Si no hablás inglés, los de Heineken están buenos: tienen grabación en muchos idiomas y es con auriculares, así que no te vas a perder de nada. Si hacés el de Heineken, fijate online porque siempre están con descuento.</p>
+          <p>Tampoco te desesperes por sacarlo con mucha antelación: en general siempre hay hasta para el mismo día.</p>
+        </div>
+        <div class="sub">
+          <h3 class="big">🌇 NDSM</h3><span class="lbl">solo si sentís que no sabés qué más hacer</span>
+          <p>Desde la estación Centraal te podés tomar un ferry (todos son gratuitos) de los que van a NDSM: un barrio medio artístico brutalista. Te podés cruzar un rato, tomar una birra, hay ferias vintage cool y talleres de artistas. Es un extra completamente, si no llegás a hacerlo no pasa nada.</p>
+        </div>
+        <div class="sub">
+          <h3 class="big">💃 El Barrio Rojo</h3><span class="lbl">el barrio polémico</span>
+          <p>Si vas con familia no sé si lo recomiendo, pero bueno, depende de cada quien. Está muy cerca del centro, así que quizás pasás sin darte cuenta de que estabas yendo hacia ahí. No tiene nada más que hombres siendo pajeros y mujeres bailando/posando en las ventanas; por ahí te ofrecen cocaína en la calle. Si vas de noche se pone un poco más, pero de día también vas a ver la dinámica.</p>
+        </div>
+        <div class="sub">
+          <h3 class="big">☘️ Comestibles cannábicos</h3>
+          <p>Entiendo que es una parte del turismo. Los conseguís en coffee shops (está lleno) y te van a pedir alguna identificación para chequear tu edad.</p>
+          <p><b>Chequeá bien la dosis antes de consumir.</b> Tarda bastante en pegar, una hora o dos: no desesperes si sentís que no está pasando, y no consumas más antes de que pasen las 2 horas.</p>
+          <p>Tené a mano una Coca-Cola y algo dulce para comer, por si sentís que te empieza a pegar mucho: lo dulce ayuda a bajar el efecto.</p>
+        </div>
+      </div>
+    </div>
+  </details>
+
+  <button id="all" type="button" style="justify-self:start;font:700 13px var(--body);text-transform:uppercase;background:var(--ink);color:#fff;border:0;padding:12px 18px;min-height:44px;cursor:pointer;box-shadow:0 4px 0 var(--lime),0 4px 0 2px var(--ink)">Abrir todo →</button>
+</main>
+
+<!-- FOOTER -->
+<style>
+.foot{background:var(--sky);border-top:2px solid var(--ink);padding:36px max(5vw,16px) 40px;position:relative;overflow:hidden}
+.foot .wrap{max-width:1240px;margin:0 auto;display:grid;gap:22px}
+@media(min-width:760px){.foot .wrap{grid-template-columns:1fr auto;align-items:end}}
+.foot h2{font-size:clamp(52px,15vw,110px)}
+.note2{background:#fbf8f0;padding:18px 20px;width:min(280px,100%);transform:rotate(-4deg);position:relative;box-shadow:0 6px 14px rgba(0,0,0,.18);font-family:var(--hand);font-size:24px;line-height:1.15}
+.note2 .tape{top:-12px;left:35%;transform:rotate(5deg)}
+.foot .doodle{width:120px;height:40px;left:max(5vw,16px);bottom:10px;opacity:.6}
+</style>
+<footer class="foot">
+  <div class="wrap">
+    <h2 class="big">Doei!<br>Disfrutá*</h2>
+    <div class="note2"><span class="tape"></span>* si te perdés, escribime ❤️‍🩹</div>
+  </div>
+  <svg class="doodle" viewBox="0 0 120 40" aria-hidden="true"><use href="#squig"/></svg>
+</footer>
+
+<script>
+{
+  const secs=[...document.querySelectorAll('details.sec')];
+  const wel=document.querySelector('.wel');
+  const fit=()=>{const w=wel.parentElement.clientWidth;const d=wel.querySelector('.doodle');d.style.display='none';wel.style.fontSize='100px';const n=wel.scrollWidth;d.style.display='';if(n)wel.style.fontSize=Math.min(250,Math.floor(100*w/n*.97))+'px';};
+  const fitRO=new ResizeObserver(fit);fitRO.observe(wel.parentElement);
+  if(document.fonts)document.fonts.ready.then(fit);fit();
+  const openHash=()=>{const t=document.getElementById(location.hash.slice(1));if(t&&t.tagName==='DETAILS'){t.open=true;}};
+  document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',()=>{const t=document.getElementById(a.getAttribute('href').slice(1));if(t&&t.tagName==='DETAILS')t.open=true;}));
+  window.addEventListener('hashchange',openHash);openHash();
+  const btn=document.getElementById('all');
+  const sync=()=>{btn.textContent=secs.every(s=>s.open)?'Cerrar todo ↑':'Abrir todo →';};
+  btn.addEventListener('click',()=>{const o=!secs.every(s=>s.open);secs.forEach(s=>s.open=o);sync();});
+  secs.forEach(s=>s.addEventListener('toggle',sync));
+}
+</script>
+</body>
+</html>
